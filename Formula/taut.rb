@@ -1,26 +1,26 @@
 class Taut < Formula
   desc "Zero-GC systems, GPU, and AI programming language with progressive formal verification"
   homepage "https://taut-lang.github.io/"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/taut-lang/taut/releases/download/v0.3.0/taut-v0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "54d78e0755ec48c1307b1238df6e6420bfe96f624ecb02a16ffb67a8c411d2f6"
+      url "https://github.com/taut-lang/taut/releases/download/v0.4.0/taut-v0.4.0-aarch64-apple-darwin.tar.gz"
+      sha256 "0958e8a1f61e3409f03d2b1db36efe592b861e5028c264008e8bbec4d03dba49"
     else
-      url "https://github.com/taut-lang/taut/releases/download/v0.3.0/taut-v0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "0cf6620d5025ecd1e2d7ea2791a0ef7235e3af0978b3279c4d737ef563faed63"
+      url "https://github.com/taut-lang/taut/releases/download/v0.4.0/taut-v0.4.0-x86_64-apple-darwin.tar.gz"
+      sha256 "0293a4a052a28c8fdf4d323a74c5de1fb998ba2f7d715bbb00335da132fb1cc6"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/taut-lang/taut/releases/download/v0.3.0/taut-v0.3.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "60d1d673bac306d1093dd447a319892503aa2731ff0058772ba40a25a6a53314"
+      url "https://github.com/taut-lang/taut/releases/download/v0.4.0/taut-v0.4.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "6827644eec044e4875fa01a82a28a04f3c82ce49de24939726bd0a6e2d11d41e"
     else
-      url "https://github.com/taut-lang/taut/releases/download/v0.3.0/taut-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e1fd7cd3c8d5889f0ea105bba4ee0278b3df674fcbda0cf225f074f34be4e46b"
+      url "https://github.com/taut-lang/taut/releases/download/v0.4.0/taut-v0.4.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5ab88380609570d163257df239c91564895d23cf04f5eae03e807551b528d584"
     end
   end
 
@@ -41,7 +41,7 @@ class Taut < Formula
   end
 
   test do
-    assert_match "0.3.0", shell_output("#{bin}/taut --version")
+    assert_match "0.4.0", shell_output("#{bin}/taut --version")
     (testpath/"percent.taut").write <<~TN
       pub type Percent = Int where 0 <= self && self <= 100
       pub pure fn remaining(used Percent) Percent { 100 - used }
